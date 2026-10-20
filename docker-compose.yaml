@@ -1,6 +1,7 @@
 services:
   postiz:
-    image: ghcr.io/gitroomhq/postiz-app:latest
+    # KENSEI: pinned (was :latest) so a recreate never silently jumps versions; bump in the update battery.
+    image: ghcr.io/gitroomhq/postiz-app:v2.25.1
     container_name: postiz
     restart: always
     env_file:
