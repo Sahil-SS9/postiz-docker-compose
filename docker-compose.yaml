@@ -318,6 +318,12 @@ volumes:
 
   temporal-postgres-data:
     external: false
+    # Kensei 14/11/26 (kanban t_79a93cd9): the live Temporal database is in an
+    # anonymous volume created before this key existed. Pinning the name makes
+    # `compose up` adopt that volume instead of the empty named one, so a
+    # container recreate no longer orphans the data. Remove the pin only after
+    # deliberately migrating the 75 MB dataset.
+    name: 4bd6d79c1e32ff5e4d05bccaab7498be5ee699dd7eb3939f929df4a3a6e015a5
 
   temporal-elasticsearch-data:
     external: false
